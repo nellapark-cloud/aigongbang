@@ -288,6 +288,7 @@ form textarea{min-height:110px;resize:vertical}
 .perk b{display:block;color:#7a5a22;font-size:15.5px;margin-bottom:2px}
 .perk span{font-size:14px;color:var(--ink)}
 .gbperk{font-size:10.5px;font-weight:800;color:#fff;background:#c39a4c;border-radius:6px;padding:1px 6px;letter-spacing:.02em}
+.keyform-wrap{grid-template-columns:minmax(0,560px)}
 .gbbtn{display:inline-flex;align-items:center;gap:5px;margin:22px 0 0 14px;padding:0;color:#a8884a;font-size:12.5px;font-weight:700;vertical-align:top;transition:.2s}
 .gbbtn:hover{color:#7a5a22}
 .gbbtn span{transition:.2s}
@@ -425,11 +426,7 @@ html,body{overflow-x:hidden}
           <span>이번 주 <b id="vWeek">·</b></span>
           <span>이번 달 <b id="vMonth">·</b></span>
         </div>
-        <a href="#guestbook" class="gbbtn" title="응원글을 남기시면 강의·제작 때 혜택을 드려요">응원·후기 남기기 <em id="gbBadge" style="display:none"></em><small class="gbperk">혜택</small><span>→</span></a>
-        <a href="#guestbook" class="cheerstrip" id="cheerStrip" style="display:none" aria-label="최근 응원과 방문 후기">
-          <span class="cs-label">최근 응원·후기</span>
-          <span class="cs-viewport"><span class="cs-item" id="csItem"></span></span>
-        </a>
+        <a href="#guestbook" class="gbbtn" title="포트폴리오별 제작 매뉴얼 열람 키가 필요하신 분은 남겨 주세요">🔑 매뉴얼 열람 키 신청 <span>→</span></a>
       </div>
       <div class="art3" aria-hidden="true">
         <div class="bg"></div>
@@ -504,35 +501,27 @@ html,body{overflow-x:hidden}
   <section id="cheer">
     <div class="wrap">
       <a href="#home" style="display:inline-block;font-size:13.5px;color:var(--sub);margin-bottom:18px">← 처음 화면으로</a>
-      <div class="eyebrow">Guestbook</div>
-      <h2>응원과 방문 후기</h2>
-      <p class="desc">2027년 문을 열기 전, 응원의 한마디나 짧은 방문 후기를 남겨 주세요. 공방을 준비하는 데 큰 힘이 됩니다.</p>
-      <div class="perk">
-        <span class="perk-ic i3" aria-hidden="true"><img src="img/ic/wrapped-gift.webp" alt="" width="80" height="80"></span>
-        <div><b>응원해 주신 분께 감사의 혜택을 드려요</b><span>응원글과 함께 이메일을 남겨 주시면, 포트폴리오별 제작 매뉴얼을 볼 수 있는 <b style="display:inline;color:inherit">열람 코드</b>를 이메일로 보내 드려요. 나중에 강의나 제작을 맡겨 주실 때도 혜택을 드립니다.</span></div>
+      <div class="eyebrow">Manual Key</div>
+      <h2>제작 매뉴얼 열람 키 신청</h2>
+      <p class="desc">포트폴리오 결과물을 어떤 순서로, 어떻게 말하며 만들었는지 정리한 제작 매뉴얼이 있어요. 매뉴얼을 볼 수 있는 키(열람 코드)가 필요하신 분은 아래에 남겨 주세요.</p>
+      <div class="perk keyperk">
+        <span class="perk-ic i3" aria-hidden="true"><img src="img/ic/key.webp" alt="" width="80" height="80"></span>
+        <div><b>남겨 주시면 이메일로 키를 보내 드려요</b><span>확인한 뒤 적어 주신 이메일로 열람 코드를 보내 드립니다. 포트폴리오 카드의 <b style="display:inline;color:inherit">🔒 제작 매뉴얼</b>에 그 코드를 넣으면 바로 볼 수 있어요.</span></div>
       </div>
-      <div class="gb">
+      <div class="gb keyform-wrap">
         <form class="card gbform" id="gbForm" autocomplete="off">
-          <div class="gbkind" role="radiogroup" aria-label="글 종류">
-            <label><input type="radio" name="kind" value="응원" checked><span>응원 메시지</span></label>
-            <label><input type="radio" name="kind" value="후기"><span>방문 후기</span></label>
-          </div>
-          <label for="gbName">이름 또는 별명</label>
-          <input id="gbName" name="name" required maxlength="12" placeholder="예: 세종의 김집사">
-          <label for="gbMsg">한마디 <span class="gbcount" id="gbCount">0/100</span></label>
-          <textarea id="gbMsg" name="msg" required maxlength="100" placeholder="예: 꼭 필요한 공방이에요. 응원합니다!"></textarea>
-          <label for="gbMail">이메일 <span class="gbopt">선택 · 매뉴얼 열람 코드 받을 곳</span></label>
-          <input id="gbMail" name="email" type="email" maxlength="80" placeholder="예: name@example.com">
-          <p class="gbpriv">이메일은 공개되지 않고 열람 코드를 보내 드리는 데만 써요.</p>
+          <label for="gbName">이름</label>
+          <input id="gbName" name="name" required maxlength="20" placeholder="예: 홍길동">
+          <label for="gbMail">이메일 <span class="gbopt">키를 받을 곳</span></label>
+          <input id="gbMail" name="email" type="email" required maxlength="80" placeholder="예: name@example.com">
+          <label for="gbOrg">소속 <span class="gbopt">선택 · 교회·단체·기관 등</span></label>
+          <input id="gbOrg" name="org" maxlength="30" placeholder="예: ○○교회, ○○복지관">
+          <label for="gbMsg">보고 싶은 매뉴얼이나 사용하실 곳 <span class="gbcount" id="gbCount">0/200</span></label>
+          <textarea id="gbMsg" name="msg" maxlength="200" placeholder="예: 출석부 앱을 우리 교회에 맞게 만들어 보고 싶어요."></textarea>
           <input type="text" name="_hp" style="display:none" tabindex="-1" autocomplete="off">
-          <button class="btn pri" id="gbBtn" style="width:100%;justify-content:center;margin-top:14px">남기기</button>
-          <p class="gbnote" id="gbNote">이름과 한마디는 모두에게 보여요. 한마디에는 연락처 같은 개인정보를 적지 말아 주세요.</p>
+          <button class="btn pri" id="gbBtn" style="width:100%;justify-content:center;margin-top:14px">키 신청하기</button>
+          <p class="gbnote" id="gbNote">남겨 주신 내용은 공개되지 않고, 키를 보내 드리는 데만 써요.</p>
         </form>
-        <div class="gbwall">
-          <div class="gbtabs" id="gbTabs"><button class="on" data-f="">전체</button><button data-f="응원">응원</button><button data-f="후기">후기</button><span id="gbTotal"></span></div>
-          <ul class="gblist" id="gbList"></ul>
-          <button class="btn ghost" id="gbMore" style="margin-top:12px;display:none">더 보기</button>
-        </div>
       </div>
     </div>
   </section>
@@ -907,21 +896,21 @@ function manLoad(n,code,msgEl,btn){
 }
 function manAsk(n,err){
   var box=el('manBox'); if(!box) return;
-  box.innerHTML='<div class="mlock"><b>🔒 제작 매뉴얼 · 수강생 전용</b><p>이 결과물을 어떤 순서로, 어떻게 말하며 만들었는지 정리한 매뉴얼이에요. 강의를 신청하신 분께 드린 열람 코드를 넣어 주세요.</p>'+
+  box.innerHTML='<div class="mlock"><b>🔒 제작 매뉴얼 · 열람 키 필요</b><p>이 결과물을 어떤 순서로, 어떻게 말하며 만들었는지 정리한 매뉴얼이에요. 이메일로 받으신 열람 코드(키)를 넣어 주세요.</p>'+
    '<form id="manForm" class="mform"><input id="manInp" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="20" placeholder="열람 코드" required><button class="btn pri" id="manBtn" type="submit">매뉴얼 열기</button></form>'+
-   '<div class="mmsg" id="manMsg">'+(err||'')+'</div><p class="mhint">코드가 없으신가요? <a href="#contact" id="manAsk2">강의 신청하기 →</a></p></div>';
+   '<div class="mmsg" id="manMsg">'+(err||'')+'</div><p class="mhint">코드가 없으신가요? <a href="#guestbook" id="manAsk2">열람 키 신청하기 →</a></p></div>';
   el('manForm').onsubmit=function(e){ e.preventDefault(); var c=el('manInp').value.replace(/\s/g,'').toUpperCase(); if(c) manLoad(n,c,el('manMsg'),el('manBtn')); };
   el('manAsk2').onclick=closeM;
   if(err) el('manInp').focus();
 }
 function manDefault(n){
   var box=el('manBox'); if(!box) return;
-  box.innerHTML='<div class="mlock"><b>🔒 제작 매뉴얼 · 수강생 전용</b><p>이 결과물을 어떤 순서로, 어떻게 말하며 만들었는지 단계별로 정리했어요. 그대로 따라 쓸 수 있는 요청 문장도 담았습니다.</p><button class="btn pri" type="button" id="manGo">매뉴얼 보기</button></div>';
+  box.innerHTML='<div class="mlock"><b>🔒 제작 매뉴얼 · 열람 키 필요</b><p>이 결과물을 어떤 순서로, 어떻게 말하며 만들었는지 단계별로 정리했어요. 그대로 따라 쓸 수 있는 요청 문장도 담았습니다.</p><button class="btn pri" type="button" id="manGo">매뉴얼 보기</button></div>';
   el('manGo').onclick=function(){ manOpen(n); };
 }
 function manOpen(n){
   var c=manCode();
-  if(c){ var box=el('manBox'); if(box) box.innerHTML='<div class="mlock"><b>🔒 제작 매뉴얼 · 수강생 전용</b><div class="mmsg" id="manMsg" style="color:var(--sub)">매뉴얼을 불러오고 있어요…</div></div>'; manLoad(n,c,el('manMsg'),null); }
+  if(c){ var box=el('manBox'); if(box) box.innerHTML='<div class="mlock"><b>🔒 제작 매뉴얼 · 열람 키 필요</b><div class="mmsg" id="manMsg" style="color:var(--sub)">매뉴얼을 불러오고 있어요…</div></div>'; manLoad(n,c,el('manMsg'),null); }
   else manAsk(n);
 }
 el('manX').onclick=manClose;
@@ -1114,73 +1103,30 @@ el('form').addEventListener('submit',function(e){
   });
 });
 
-// 응원 메시지 · 방문 후기 (구글 시트 + Apps Script)
+// 제작 매뉴얼 열람 키 신청 (Gmail로 전달 · 공개 안 됨)
 (function(){
-  var items=[], filt='', shown=8;
-  function draw(){
-    var list=items.filter(function(x){ return !filt || x.kind===filt; });
-    el('gbTotal').textContent='모두 '+items.length+'개';
-    el('gbList').innerHTML = list.length ? list.slice(0,shown).map(function(x){
-      return '<li class="k-'+esc(x.kind)+'"><span class="tag">'+(x.kind==='후기'?'방문 후기':'응원')+'</span><p>'+esc(x.msg)+'</p><div class="meta"><b>'+esc(x.name)+'</b><span>'+esc(x.at)+'</span></div></li>';
-    }).join('') : '<li class="empty">첫 번째 '+(filt==='후기'?'방문 후기':'응원 메시지')+'를 남겨 주세요!</li>';
-    el('gbMore').style.display = list.length>shown ? '' : 'none';
-  }
-  var sIdx=0, sTimer=null;
-  function strip(){
-    var box=el('cheerStrip'), badge=el('gbBadge');
-    if(!items.length){ box.style.display='none'; badge.style.display='none'; return; }
-    badge.textContent=items.length; badge.style.display='';
-    box.style.display='flex';
-    var recent=items.slice(0,10);
-    function showOne(){
-      var x=recent[sIdx%recent.length], it=el('csItem');
-      it.classList.remove('in'); void it.offsetWidth;
-      it.innerHTML='<b>'+esc(x.name)+'</b> '+esc(x.msg);
-      it.classList.add('in'); sIdx++;
-    }
-    clearInterval(sTimer); sIdx=0; showOne();
-    if(recent.length>1) sTimer=setInterval(showOne,4500);
-  }
-  function load(){
-    return fetch(BOARD_API+'?gb=1').then(function(r){return r.json()}).then(function(j){
-      if(!j || !j.ok || !j.gb) throw 0;
-      items=j.items||[]; draw(); strip();
-    });
-  }
-  load().catch(function(){ el('gbList').innerHTML='<li class="empty">글을 불러오지 못했어요. 잠시 후 다시 들어와 주세요.</li>'; });
-  el('gbTabs').addEventListener('click',function(e){
-    var b=e.target.closest('button'); if(!b) return;
-    this.querySelectorAll('button').forEach(function(x){x.classList.remove('on')}); b.classList.add('on');
-    filt=b.dataset.f; shown=8; draw();
-  });
-  el('gbMore').onclick=function(){ shown+=8; draw(); };
-  el('gbMsg').addEventListener('input',function(){ el('gbCount').textContent=this.value.length+'/100'; });
-  el('gbForm').addEventListener('submit',function(e){
+  var form=el('gbForm'); if(!form) return;
+  el('gbMsg').addEventListener('input',function(){ el('gbCount').textContent=this.value.length+'/200'; });
+  form.addEventListener('submit',function(e){
     e.preventDefault();
-    var f=new FormData(this), btn=el('gbBtn'), form=this;
+    var f=new FormData(this), btn=el('gbBtn');
     if(f.get('_hp')) return;
-    var last=0; try{ last=+localStorage.getItem('ag_gb_last')||0; }catch(err){}
-    if(Date.now()-last<60000){ el('gbNote').textContent='잠시 후 다시 남겨 주세요. (1분에 한 번)'; return; }
-    var mail=String(f.get('email')||'').trim().slice(0,80);
-    if(mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){ el('gbNote').textContent='이메일 주소를 다시 확인해 주세요.'; return; }
-    btn.disabled=true; btn.textContent='남기는 중…';
-    if(mail){
-      fetch('https://formsubmit.co/ajax/nellapark@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({
-        _subject:'[대니의 AI 공방] 매뉴얼 열람 코드 요청 · '+String(f.get('name')).trim().slice(0,12),
-        _template:'table', _replyto:mail,
-        '이름':String(f.get('name')).trim().slice(0,12), '이메일':mail, '글 종류':f.get('kind'), '한마디':String(f.get('msg')).trim().slice(0,100)
-      })}).catch(function(){});
-    }
-    api({action:'gb_create',kind:f.get('kind'),name:String(f.get('name')).trim().slice(0,12),msg:String(f.get('msg')).trim().slice(0,100)})
-      .then(function(j){
-        if(!j || !j.ok) throw 0;
-        try{ localStorage.setItem('ag_gb_last',String(Date.now())); }catch(err){}
-        form.reset(); el('gbCount').textContent='0/100';
-        el('gbNote').textContent='고맙습니다! 남겨 주신 마음이 큰 힘이 돼요.'+(mail?' 열람 코드는 이메일로 보내 드릴게요.':'');
-        return load();
-      })
-      .catch(function(){ el('gbNote').textContent='잠시 저장이 안 되고 있어요. 조금 뒤에 다시 시도해 주세요.'; })
-      .then(function(){ btn.disabled=false; btn.textContent='남기기'; });
+    var last=0; try{ last=+localStorage.getItem('ag_key_last')||0; }catch(err){}
+    if(Date.now()-last<60000){ el('gbNote').textContent='잠시 후 다시 신청해 주세요. (1분에 한 번)'; return; }
+    var name=String(f.get('name')||'').trim().slice(0,20), mail=String(f.get('email')||'').trim().slice(0,80);
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){ el('gbNote').textContent='이메일 주소를 다시 확인해 주세요.'; return; }
+    btn.disabled=true; btn.textContent='보내는 중…';
+    fetch('https://formsubmit.co/ajax/nellapark@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({
+      _subject:'[대니의 AI 공방] 매뉴얼 열람 키 신청 · '+name,
+      _template:'table', _replyto:mail,
+      '이름':name, '이메일':mail, '소속':String(f.get('org')||'').trim().slice(0,30)||'-', '보고 싶은 매뉴얼·사용처':String(f.get('msg')||'').trim().slice(0,200)||'-'
+    })}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(){
+      try{ localStorage.setItem('ag_key_last',String(Date.now())); }catch(err){}
+      form.reset(); el('gbCount').textContent='0/200';
+      el('gbNote').textContent='신청이 접수됐어요! 확인한 뒤 이메일로 열람 키를 보내 드릴게요.';
+    }).catch(function(){
+      el('gbNote').textContent='전송이 잠시 안 되고 있어요. nellapark@gmail.com 으로 메일을 보내 주셔도 돼요.';
+    }).then(function(){ btn.disabled=false; btn.textContent='키 신청하기'; });
   });
 })();
 </script>
