@@ -99,7 +99,7 @@ h2{font-size:clamp(25px,3.6vw,34px);color:var(--navy);font-weight:800;letter-spa
 .trust div:first-child{border-left:0}
 .trust b{display:block;font-size:30px;color:var(--navy);font-weight:800;line-height:1.15;letter-spacing:-.02em}
 .trust b small{font-size:15px;color:var(--blue);margin-left:2px}
-.trust span{font-size:13.5px;color:var(--sub)}
+.trust span{font-size:13.5px;color:var(--sub);display:block}
 
 /* cards */
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -299,6 +299,51 @@ form textarea{min-height:110px;resize:vertical}
 .visits .vt i{width:6px;height:6px;border-radius:50%;background:#3fb27f}
 .info li b{display:block;color:var(--navy);font-size:13px;margin-bottom:2px}
 
+/* 3D 아이콘 (Microsoft Fluent Emoji · MIT) */
+.ico.i3{width:60px;height:60px;border-radius:18px;background:linear-gradient(145deg,#eef5fd,#f6f2fd);box-shadow:inset 0 0 0 1px #e3ecf7}
+.ico.i3 img{width:42px;height:42px;display:block;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.card:hover .ico.i3 img{transform:translateY(-4px) rotate(-6deg) scale(1.08)}
+.lec{position:relative}
+.lec .li{position:absolute;top:20px;right:20px;width:50px;height:50px;border-radius:15px;background:var(--soft);display:grid;place-items:center;transition:.3s}
+.lec .li img{width:34px;height:34px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.lec:hover .li{background:var(--sky)}
+.lec:hover .li img{transform:translateY(-3px) rotate(-8deg) scale(1.1)}
+.lec h3{padding-right:52px}
+.trust div{display:flex;align-items:center;gap:14px}
+.trust img{width:40px;height:40px;flex:none}
+.trust div{padding:22px 18px;gap:12px}
+@media(min-width:901px){.trust span{white-space:nowrap}}
+@media(max-width:900px){.trust div{flex-direction:column;align-items:flex-start;gap:8px}.trust img{width:34px;height:34px}}
+.steps .card img.si{position:absolute;top:16px;right:18px;width:40px;height:40px}
+.pk{display:flex;gap:16px;align-items:flex-start}
+.pk img{width:48px;height:48px;flex:none}
+.perk-ic.i3{background:#fff4dc;box-shadow:inset 0 0 0 1px #ecdcb8}
+.perk-ic.i3 img{width:30px;height:30px}
+.quote .qi{display:flex;justify-content:center;gap:6px;margin-bottom:8px}
+.quote .qi img{width:46px;height:46px}
+.quote .qi img:nth-child(2){animation:bob 4s ease-in-out infinite}
+.info li .mi{display:inline-block;width:22px;height:22px;vertical-align:-5px;margin-right:6px}
+/* hero 3D 작업대 */
+.art3{position:relative;aspect-ratio:1/1;max-width:420px;width:100%;justify-self:end}
+.art3 .bg{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e3effb,#dcd6f6 70%);box-shadow:inset 0 -20px 50px rgba(255,255,255,.6)}
+.art3 svg.orbit{position:absolute;inset:0;width:100%;height:100%}
+.art3 img{position:absolute;filter:drop-shadow(0 14px 18px rgba(28,47,79,.18))}
+.art3 .main{width:48%;left:26%;top:30%;animation:bob 6s ease-in-out infinite}
+.art3 .ham{width:26%;right:2%;top:6%;animation:tap 3.2s ease-in-out infinite;transform-origin:70% 80%}
+.art3 .tri{width:22%;left:4%;bottom:12%;animation:bob 7s ease-in-out infinite .8s}
+.art3 .bulb{width:20%;left:9%;top:10%;animation:bob 5s ease-in-out infinite .4s}
+.art3 .gear{width:15%;right:10%;bottom:14%;animation:spin 14s linear infinite}
+.art3 .spk{width:13%;left:56%;top:12%;animation:twinkle 2.6s ease-in-out infinite}
+.art3 .spk2{width:9%;left:18%;top:58%;animation:twinkle 3.1s ease-in-out infinite 1s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes tap{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(-16deg)}88%{transform:rotate(4deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes twinkle{0%,100%{transform:scale(.8);opacity:.6}50%{transform:scale(1.08);opacity:1}}
+@media (prefers-reduced-motion:reduce){.art3 img,.quote .qi img{animation:none!important}}
+/* 은은한 점무늬 배경 */
+.soft{background-color:var(--soft);background-image:radial-gradient(#dfe8f3 1px,transparent 1.2px);background-size:22px 22px}
+.credit{font-size:11.5px;opacity:.6;margin-top:6px}
+
 footer{background:var(--navy);color:#b9c8dc;padding:46px 0;font-size:13.5px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 footer b{color:#fff}
@@ -316,6 +361,7 @@ html,body{overflow-x:hidden}
   .cs-item{font-size:12px}
 }
 @media(max-width:900px){
+  .art3{max-width:300px;justify-self:center}
   .hero .wrap,.about,.contact{grid-template-columns:minmax(0,1fr)}
   .art{max-width:280px;justify-self:center}
   .g3,.steps{grid-template-columns:1fr 1fr}
@@ -385,55 +431,26 @@ html,body{overflow-x:hidden}
           <span class="cs-viewport"><span class="cs-item" id="csItem"></span></span>
         </a>
       </div>
-      <div class="art" aria-hidden="true">
-        <svg viewBox="0 0 400 400">
-          <defs>
-            <linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe5f8"/><stop offset="1" stop-color="#e3dcf6"/></linearGradient>
-            <linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f3f8fd"/></linearGradient>
-          </defs>
-          <circle cx="200" cy="200" r="170" fill="url(#ga)" opacity=".7"/>
-          <!-- 작업대 -->
-          <rect x="96" y="250" width="212" height="14" rx="4" fill="#fff" stroke="#1c2f4f" stroke-width="3"/>
-          <path d="M120 264 V318 M284 264 V318" stroke="#1c2f4f" stroke-width="3" stroke-linecap="round"/>
-          <path d="M120 296 H284" stroke="#1c2f4f" stroke-width="2" stroke-linecap="round" opacity=".35"/>
-          <!-- 노트북 -->
-          <rect x="160" y="164" width="104" height="72" rx="8" fill="#fff" stroke="#1c2f4f" stroke-width="3"/>
-          <rect x="170" y="174" width="84" height="52" rx="4" fill="#d5e8f7"/>
-          <path d="M212 186 C213.6 196.4 213.6 196.4 224 198 C213.6 199.6 213.6 199.6 212 210 C210.4 199.6 210.4 199.6 200 198 C210.4 196.4 210.4 196.4 212 186 Z" fill="#c39a4c"/>
-          <path d="M148 250 L276 250 L266 236 H158 Z" fill="#fff" stroke="#1c2f4f" stroke-width="3" stroke-linejoin="round"/>
-          <!-- 각도기 -->
-          <path d="M104 250 A26 26 0 0 1 156 250 Z" fill="#f5eedf" stroke="#c39a4c" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M130 228 V234 M112 236 L116 240 M148 236 L144 240" stroke="#c39a4c" stroke-width="2" stroke-linecap="round"/>
-          <!-- 망치 -->
-          <g transform="rotate(-35 300 110)">
-            <rect x="294" y="100" width="12" height="74" rx="6" fill="#fff" stroke="#1c2f4f" stroke-width="3"/>
-            <rect x="270" y="78" width="60" height="26" rx="7" fill="#fff" stroke="#1c2f4f" stroke-width="3"/>
-            <rect x="271.5" y="79.5" width="13" height="23" rx="5" fill="#c3dcf2"/>
-          </g>
-          <path d="M246 108 C247.1 115 247.1 115 254 116 C247.1 117 247.1 117 246 124 C244.9 117 244.9 117 238 116 C244.9 115 244.9 115 246 108 Z" fill="#a9b8f5"/>
-          <g>
-            <rect x="34" y="120" width="112" height="56" rx="16" fill="url(#gb)" stroke="#d5e8f7" stroke-width="2"/>
-            <rect x="50" y="136" width="70" height="7" rx="3.5" fill="#c3dcf2"/><rect x="50" y="151" width="48" height="7" rx="3.5" fill="#e0ebf6"/>
-            <path d="M58 176 L50 192 L74 176" fill="url(#gb)" stroke="#d5e8f7" stroke-width="2" stroke-linejoin="round"/>
-          </g>
-          <g transform="translate(4 46)">
-            <rect x="258" y="232" width="116" height="60" rx="16" fill="#1c2f4f"/>
-            <rect x="274" y="250" width="74" height="7" rx="3.5" fill="#5f84b3"/><rect x="274" y="265" width="52" height="7" rx="3.5" fill="#43638f"/>
-            <path d="M350 292 L362 308 L334 292" fill="#1c2f4f"/>
-            <circle cx="372" cy="236" r="12" fill="#c39a4c"/><path d="M366 236 h12 M372 230 v12" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
-          </g>
-          <g fill="#c39a4c"><circle cx="350" cy="170" r="5"/><circle cx="76" cy="300" r="4"/><circle cx="96" cy="78" r="3"/></g>
-        </svg>
+      <div class="art3" aria-hidden="true">
+        <div class="bg"></div>
+        <svg class="orbit" viewBox="0 0 400 400"><circle cx="200" cy="200" r="186" fill="none" stroke="#c39a4c" stroke-width="1.4" stroke-dasharray="2 9" stroke-linecap="round" opacity=".55"/><circle cx="200" cy="200" r="150" fill="none" stroke="#9fb9df" stroke-width="1" stroke-dasharray="1 7" stroke-linecap="round" opacity=".7"/><g fill="#c39a4c"><circle cx="372" cy="250" r="4"/><circle cx="40" cy="140" r="3"/></g><circle cx="300" cy="372" r="3" fill="#8EA6F2"/></svg>
+        <img class="main" src="img/ic/lg-laptop.webp" alt="">
+        <img class="ham" src="img/ic/lg-hammer.webp" alt="">
+        <img class="tri" src="img/ic/lg-triangular-ruler.webp" alt="">
+        <img class="bulb" src="img/ic/lg-light-bulb.webp" alt="">
+        <img class="gear" src="img/ic/lg-gear.webp" alt="">
+        <img class="spk" src="img/ic/lg-sparkles.webp" alt="">
+        <img class="spk2" src="img/ic/sparkles.webp" alt="">
       </div>
     </div>
   </div>
 
   <div class="wrap">
     <div class="trust">
-      <div><b>5<small>곳</small></b><span>직접 만들어 운영 중인 웹사이트</span></div>
-      <div><b>8<small>종+</small></b><span>업무 앱과 행정 서식</span></div>
-      <div><b>6<small>권</small></b><span>절별 세부 성경 강해</span></div>
-      <div><b>8<small>과정</small></b><span>대상별 AI 강의</span></div>
+      <div><img src="img/ic/globe-with-meridians.webp" alt="" width="80" height="80"><p style="margin:0"><b>5<small>곳</small></b><span>직접 만들어 운영 중인 웹사이트</span></p></div>
+      <div><img src="img/ic/mobile-phone.webp" alt="" width="80" height="80"><p style="margin:0"><b>8<small>종+</small></b><span>업무 앱과 행정 서식</span></p></div>
+      <div><img src="img/ic/books.webp" alt="" width="80" height="80"><p style="margin:0"><b>6<small>권</small></b><span>절별 세부 성경 강해</span></p></div>
+      <div><img src="img/ic/light-bulb.webp" alt="" width="80" height="80"><p style="margin:0"><b>8<small>과정</small></b><span>대상별 AI 강의</span></p></div>
     </div>
   </div>
 
@@ -455,9 +472,9 @@ html,body{overflow-x:hidden}
       <h2>이 강의가 다른 이유</h2>
       <p class="desc">AI를 설명하는 강의는 많습니다. 이 강의는 현장에서 실제로 써 본 사람이, 실제 결과물로 이야기합니다.</p>
       <div class="g3">
-        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 4l9 6.5"/><path d="M5 9.5V20h14V9.5"/></svg></div><h3>현장에서 나온 강의</h3><p>강의에서 보여 드리는 예시는 모두 은혜교회에서 지금 쓰고 있는 결과물입니다.</p></div>
-        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div><h3>5명 이하 소수 실습</h3><p>코딩을 몰라도 괜찮아요. 결과물을 만드는 강의는 5명 이하로 진행해서, 모두 손에 결과물 하나씩을 들고 갑니다.</p></div>
-        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>편리함보다 분별</h3><p>설교와 교재에 AI를 쓸 때 무엇을 맡기고 무엇을 지킬지, 신앙의 기준을 함께 세웁니다.</p></div>
+        <div class="card"><div class="ico i3"><img src="img/ic/house-with-garden.webp" alt="" width="80" height="80"></div><h3>현장에서 나온 강의</h3><p>강의에서 보여 드리는 예시는 모두 은혜교회에서 지금 쓰고 있는 결과물입니다.</p></div>
+        <div class="card"><div class="ico i3"><img src="img/ic/writing-hand.webp" alt="" width="80" height="80"></div><h3>5명 이하 소수 실습</h3><p>코딩을 몰라도 괜찮아요. 결과물을 만드는 강의는 5명 이하로 진행해서, 모두 손에 결과물 하나씩을 들고 갑니다.</p></div>
+        <div class="card"><div class="ico i3"><img src="img/ic/compass.webp" alt="" width="80" height="80"></div><h3>편리함보다 분별</h3><p>설교와 교재에 AI를 쓸 때 무엇을 맡기고 무엇을 지킬지, 신앙의 기준을 함께 세웁니다.</p></div>
       </div>
     </div>
   </section>
@@ -474,6 +491,7 @@ html,body{overflow-x:hidden}
 
   <section>
     <div class="wrap quote">
+      <div class="qi" aria-hidden="true"><img src="img/ic/seedling.webp" alt="" width="80" height="80"><img src="img/ic/dove.webp" alt="" width="80" height="80"><img src="img/ic/sparkles.webp" alt="" width="80" height="80"></div>
       <div class="eyebrow">Philosophy</div>
       <p style="margin-top:16px">"AI는 아는 것을 줄 수 있지만,<br>곁에 있어 주지는 못합니다.<br>도구는 맡기고, 사람과 고백은 지킵니다."</p>
       <small>박동준 · 대니의 AI 공방 대표</small>
@@ -490,7 +508,7 @@ html,body{overflow-x:hidden}
       <h2>응원과 방문 후기</h2>
       <p class="desc">2027년 문을 열기 전, 응원의 한마디나 짧은 방문 후기를 남겨 주세요. 공방을 준비하는 데 큰 힘이 됩니다.</p>
       <div class="perk">
-        <span class="perk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></span>
+        <span class="perk-ic i3" aria-hidden="true"><img src="img/ic/wrapped-gift.webp" alt="" width="80" height="80"></span>
         <div><b>응원해 주신 분께 감사의 혜택을 드려요</b><span>응원글과 함께 이메일을 남겨 주시면, 포트폴리오별 제작 매뉴얼을 볼 수 있는 <b style="display:inline;color:inherit">열람 코드</b>를 이메일로 보내 드려요. 나중에 강의나 제작을 맡겨 주실 때도 혜택을 드립니다.</span></div>
       </div>
       <div class="gb">
@@ -566,10 +584,10 @@ html,body{overflow-x:hidden}
       <h2>추천 과정</h2>
       <p class="desc">많이 요청하시는 묶음입니다. 개인, 가게, 기관, 교회 등 상황에 맞게 조정해 드려요.</p>
       <div class="g2">
-        <div class="card"><h3>누구나 입문 특강</h3><p>01강 · 90분. 어르신들도 휴대폰 하나로 따라오실 수 있어요.</p></div>
-        <div class="card"><h3>목회자 실무 과정 (4주)</h3><p>01 → 02 → 03 → 08강. 설교 준비부터 분별의 기준까지.</p></div>
-        <div class="card"><h3>작은 단체 디지털 과정 (4주)</h3><p>03 → 04 → 05 → 06강. 가게, 동호회, 기관, 교회의 자료·홈페이지·업무 앱·SNS까지.</p></div>
-        <div class="card"><h3>찬양팀 워크숍</h3><p>01 + 07강. AI로 우리 팀의 찬양 데모를 만들어 봅니다.</p></div>
+        <div class="card pk"><img src="img/ic/seedling.webp" alt="" width="80" height="80"><div><h3>누구나 입문 특강</h3><p>01강 · 90분. 어르신들도 휴대폰 하나로 따라오실 수 있어요.</p></div></div>
+        <div class="card pk"><img src="img/ic/church.webp" alt="" width="80" height="80"><div><h3>목회자 실무 과정 (4주)</h3><p>01 → 02 → 03 → 08강. 설교 준비부터 분별의 기준까지.</p></div></div>
+        <div class="card pk"><img src="img/ic/rocket.webp" alt="" width="80" height="80"><div><h3>작은 단체 디지털 과정 (4주)</h3><p>03 → 04 → 05 → 06강. 가게, 동호회, 기관, 교회의 자료·홈페이지·업무 앱·SNS까지.</p></div></div>
+        <div class="card pk"><img src="img/ic/musical-notes.webp" alt="" width="80" height="80"><div><h3>찬양팀 워크숍</h3><p>01 + 07강. AI로 우리 팀의 찬양 데모를 만들어 봅니다.</p></div></div>
       </div>
     </div>
   </section>
@@ -595,10 +613,10 @@ html,body{overflow-x:hidden}
       <h2>강의 신청 안내</h2>
       <p class="desc">문의부터 강의 후까지 이렇게 진행됩니다.</p>
       <div class="steps">
-        <div class="card"><h3>문의</h3><p>대상, 인원, 원하는 날짜를 알려 주세요.</p></div>
-        <div class="card"><h3>상담과 구성</h3><p>상황을 듣고 강의를 맞춤으로 구성해 드려요.</p></div>
-        <div class="card"><h3>사전 준비</h3><p>참석자 안내 문자와 준비물 목록을 보내 드립니다.</p></div>
-        <div class="card"><h3>강의와 이후</h3><p>강의 후 질문 예시 자료를 드리고, 궁금한 점을 이어서 도와드려요.</p></div>
+        <div class="card"><img class="si" src="img/ic/speech-balloon.webp" alt="" width="80" height="80"><h3>문의</h3><p>대상, 인원, 원하는 날짜를 알려 주세요.</p></div>
+        <div class="card"><img class="si" src="img/ic/clipboard.webp" alt="" width="80" height="80"><h3>상담과 구성</h3><p>상황을 듣고 강의를 맞춤으로 구성해 드려요.</p></div>
+        <div class="card"><img class="si" src="img/ic/package.webp" alt="" width="80" height="80"><h3>사전 준비</h3><p>참석자 안내 문자와 준비물 목록을 보내 드립니다.</p></div>
+        <div class="card"><img class="si" src="img/ic/party-popper.webp" alt="" width="80" height="80"><h3>강의와 이후</h3><p>강의 후 질문 예시 자료를 드리고, 궁금한 점을 이어서 도와드려요.</p></div>
       </div>
     </div>
   </section>
@@ -608,19 +626,19 @@ html,body{overflow-x:hidden}
       <h2>제작 안내</h2>
       <p class="desc">직접 배우실 시간이 없다면 만들어 드리기도 해요. 지금까지 은혜교회와 여러 사역에서 실제로 만들어 운영하고 있는 것들을 기준으로, 이런 제작이 가능합니다.</p>
       <div class="g3">
-        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7 6.5h.01M10 6.5h.01"/></svg></div><h3>홈페이지</h3><p>개인·가게·기관·교회 소개, 안내, 게시판, 자료실을 갖춘 홈페이지나 한 페이지 소개 사이트. 도메인 연결과 네이버·구글 검색 등록까지 해 드려요.</p></div>
-        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg></div><h3>업무 앱</h3><p>출석 체크, 명단 관리, 재정 기록처럼 반복되는 업무를 휴대폰으로 하는 앱. 권한 있는 분만 볼 수 있게 로그인과 보안을 설정합니다.</p></div>
-        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div><h3>교재와 성경공부 자료</h3><p>새가족 양육교재, 성경공부, 직분자·침례 교육자료 등. 빈칸을 누르면 답이 나오는 방식이나 팝업 해설처럼 화면에서 쓰기 좋은 형태로 만들어요.</p></div>
-        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg></div><h3>행정 서식</h3><p>기부금영수증, 경력증명서, 추천서, 재적증명서처럼 매번 쓰는 서류를 화면에서 입력하고 바로 PDF로 저장하는 서식으로 만들어요.</p></div>
-        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M4 10h16"/></svg></div><h3>행사·예배 자료</h3><p>행사 큐시트 양식, 예배 순서지, 주보 디자인, 행사 안내 페이지 등 모일 때마다 필요한 자료를 정리해 드려요.</p></div>
-        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></div><h3>AI 업무 도우미 세팅</h3><p>설교 나눔지, 공지문처럼 반복되는 글쓰기를 우리 형식에 맞춰 AI가 바로 만들도록 설정해 드리고, 쓰는 법까지 알려 드려요.</p></div>
+        <div class="card"><div class="ico i3"><img src="img/ic/desktop-computer.webp" alt="" width="80" height="80"></div><h3>홈페이지</h3><p>개인·가게·기관·교회 소개, 안내, 게시판, 자료실을 갖춘 홈페이지나 한 페이지 소개 사이트. 도메인 연결과 네이버·구글 검색 등록까지 해 드려요.</p></div>
+        <div class="card"><div class="ico i3"><img src="img/ic/mobile-phone.webp" alt="" width="80" height="80"></div><h3>업무 앱</h3><p>출석 체크, 명단 관리, 재정 기록처럼 반복되는 업무를 휴대폰으로 하는 앱. 권한 있는 분만 볼 수 있게 로그인과 보안을 설정합니다.</p></div>
+        <div class="card"><div class="ico i3"><img src="img/ic/books.webp" alt="" width="80" height="80"></div><h3>교재와 성경공부 자료</h3><p>새가족 양육교재, 성경공부, 직분자·침례 교육자료 등. 빈칸을 누르면 답이 나오는 방식이나 팝업 해설처럼 화면에서 쓰기 좋은 형태로 만들어요.</p></div>
+        <div class="card"><div class="ico i3"><img src="img/ic/page-facing-up.webp" alt="" width="80" height="80"></div><h3>행정 서식</h3><p>기부금영수증, 경력증명서, 추천서, 재적증명서처럼 매번 쓰는 서류를 화면에서 입력하고 바로 PDF로 저장하는 서식으로 만들어요.</p></div>
+        <div class="card"><div class="ico i3"><img src="img/ic/spiral-calendar.webp" alt="" width="80" height="80"></div><h3>행사·예배 자료</h3><p>행사 큐시트 양식, 예배 순서지, 주보 디자인, 행사 안내 페이지 등 모일 때마다 필요한 자료를 정리해 드려요.</p></div>
+        <div class="card"><div class="ico i3"><img src="img/ic/robot.webp" alt="" width="80" height="80"></div><h3>AI 업무 도우미 세팅</h3><p>설교 나눔지, 공지문처럼 반복되는 글쓰기를 우리 형식에 맞춰 AI가 바로 만들도록 설정해 드리고, 쓰는 법까지 알려 드려요.</p></div>
       </div>
       <h2 style="font-size:22px;margin-top:46px">제작은 이렇게 진행돼요</h2>
       <div class="steps" style="margin-top:18px">
-        <div class="card"><h3>상담</h3><p>무엇을 왜 만들고 싶은지, 누가 쓰실지 들어요.</p></div>
-        <div class="card"><h3>시안</h3><p>첫 화면이나 견본을 먼저 보여 드려요.</p></div>
-        <div class="card"><h3>수정과 완성</h3><p>직접 써 보시면서 고칠 점을 함께 다듬어요.</p></div>
-        <div class="card"><h3>인계</h3><p>직접 관리하실 수 있게 쓰는 법과 고치는 법을 알려 드려요.</p></div>
+        <div class="card"><img class="si" src="img/ic/thought-balloon.webp" alt="" width="80" height="80"><h3>상담</h3><p>무엇을 왜 만들고 싶은지, 누가 쓰실지 들어요.</p></div>
+        <div class="card"><img class="si" src="img/ic/artist-palette.webp" alt="" width="80" height="80"><h3>시안</h3><p>첫 화면이나 견본을 먼저 보여 드려요.</p></div>
+        <div class="card"><img class="si" src="img/ic/hammer-and-wrench.webp" alt="" width="80" height="80"><h3>수정과 완성</h3><p>직접 써 보시면서 고칠 점을 함께 다듬어요.</p></div>
+        <div class="card"><img class="si" src="img/ic/handshake.webp" alt="" width="80" height="80"><h3>인계</h3><p>직접 관리하실 수 있게 쓰는 법과 고치는 법을 알려 드려요.</p></div>
       </div>
       <div class="notice" style="margin-top:22px">
         <b>알아 두세요</b>
@@ -659,9 +677,9 @@ html,body{overflow-x:hidden}
       <div class="contact">
         <div class="card">
           <ul class="info">
-            <li><b>대표 강사</b>박동준 (대니의 AI 공방 대표)</li>
-            <li><b>이메일</b><a href="mailto:nellapark@gmail.com" style="color:var(--blue)">nellapark@gmail.com</a></li>
-            <li style="border:0"><b>강의 장소</b>요청하신 곳으로 찾아갑니다<br>온라인 강의도 가능해요</li>
+            <li><b><img class="mi" src="img/ic/speaking-head.webp" alt="">대표 강사</b>박동준 (대니의 AI 공방 대표)</li>
+            <li><b><img class="mi" src="img/ic/envelope-with-arrow.webp" alt="">이메일</b><a href="mailto:nellapark@gmail.com" style="color:var(--blue)">nellapark@gmail.com</a></li>
+            <li style="border:0"><b><img class="mi" src="img/ic/house-with-garden.webp" alt="">강의 장소</b>요청하신 곳으로 찾아갑니다<br>온라인 강의도 가능해요</li>
           </ul>
           <div class="notice">
             <b>강의 안내</b>
@@ -713,7 +731,7 @@ html,body{overflow-x:hidden}
 
 <footer>
   <div class="wrap">
-    <div><b>대니의 AI 공방</b> · 누구나 배우는 실전 AI 강의<br>대표 박동준 · AI 강사 · 은혜교회 담임목사 · GIVEN MINISTRY 대표</div>
+    <div><b>대니의 AI 공방</b> · 누구나 배우는 실전 AI 강의<br>대표 박동준 · AI 강사 · 은혜교회 담임목사 · GIVEN MINISTRY 대표<div class="credit">3D 아이콘: Microsoft Fluent Emoji (MIT License)</div></div>
     <nav><a href="#about">강사 소개</a><a href="#lectures">강의</a><a href="#portfolio">포트폴리오</a><a href="#contact">강의·제작 문의</a></nav>
   </div>
 </footer>
@@ -723,6 +741,7 @@ html,body{overflow-x:hidden}
 <div class="modal" id="bmodal"><div class="sheet bview" id="bsheet" role="dialog" aria-modal="true" aria-label="문의 글"></div></div>
 
 <script>
+var LECI={'01':'speech-balloon','02':'open-book','03':'memo','04':'globe-with-meridians','05':'mobile-phone','06':'spiral-calendar','07':'musical-notes','08':'dove'};
 var LEC=[
  {n:"01",t:"AI, 겁내지 말고 시작하기",s:"대화하는 법과 질문 잘하는 법",lv:"입문",who:"누구나",time:"90분",learn:["AI가 무엇이고 무엇을 못하는지","좋은 질문의 네 가지 요소: 역할, 상황, 원하는 결과, 형식","틀린 답을 알아보고 다시 묻는 법"],prac:"내 일상의 부탁 하나를 AI에게 하고, 질문을 고쳐 가며 답이 달라지는 것을 직접 확인합니다.",need:"휴대폰"},
  {n:"02",t:"설교와 성경공부 준비에 AI 바르게 쓰기",s:"도움은 받되 맡기지 않는 법",lv:"실무",who:"목회자·교역자",time:"120분",learn:["본문 연구, 원어, 배경 자료를 AI로 정리하는 법","없는 구절, 지어낸 인용을 걸러 내는 검증 습관","내 설교 형식을 스킬로 저장하기"],prac:"본문 하나로 연구 노트와 목장 나눔지 초안을 만들고, 함께 검증하며 고칩니다.",need:"노트북, 성경 앱"},
@@ -787,7 +806,7 @@ var WORK=[
 ];
 
 function el(id){return document.getElementById(id)}
-function lecCard(x,i,arr,num){return '<div class="card lec" data-n="'+x.n+'" data-lv="'+x.lv+'"><div class="n">'+(num||x.n)+'</div><h3>'+x.t+'</h3><p>'+x.s+'</p><div class="tags"><span class="tag lv">'+x.lv+'</span><span class="tag">'+x.who+'</span><span class="tag">'+x.time+'</span></div><div class="more">자세히 보기 →</div></div>'}
+function lecCard(x,i,arr,num){return '<div class="card lec" data-n="'+x.n+'" data-lv="'+x.lv+'"><span class="li" aria-hidden="true"><img src="img/ic/'+LECI[x.n]+'.webp" alt="" width="80" height="80"></span><div class="n">'+(num||x.n)+'</div><h3>'+x.t+'</h3><p>'+x.s+'</p><div class="tags"><span class="tag lv">'+x.lv+'</span><span class="tag">'+x.who+'</span><span class="tag">'+x.time+'</span></div><div class="more">자세히 보기 →</div></div>'}
 el('lecList').innerHTML = LEC.map(lecCard).join('');
 el('homeLec').innerHTML = [LEC[0],LEC[1],LEC[3]].map(function(x,i){ return lecCard(x,i,null,'0'+(i+1)); }).join('');
 function shotSrc(n){ return 'img/'+n+(n.indexOf('.')>0?'':'.webp'); }
