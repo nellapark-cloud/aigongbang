@@ -1088,10 +1088,8 @@ el('form').addEventListener('submit',function(e){
   var pw=boardOn ? f.get('pw') : Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
   var post=api({action:'create',org:f.get('org'),name:f.get('name'),lec:f.get('lec'),cnt:f.get('cnt'),date:f.get('date'),tel:f.get('tel'),msg:f.get('msg'),pw:pw})
     .then(function(j){ return !!(j && j.ok); }).catch(function(){ return false; });
-  var mail=fetch('https://formsubmit.co/ajax/nellapark@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
-    .then(function(r){return r.json()}).then(function(j){ return !!(j && (j.success===true || j.success==='true')); }).catch(function(){return false});
-  Promise.all([mail,post]).then(function(r){
-    if(r[0] || r[1]){
+  post.then(function(ok){ var r=[ok,ok];
+    if(r[1]){
       el('resultTitle').textContent='문의가 전달됐어요. 곧 연락드릴게요!';
       el('resultText').textContent=data['담당자']+'님, 감사합니다.'+(boardOn && r[1] ? ' 아래 문의 게시판에서 정하신 비밀번호로 글을 다시 보고 고칠 수 있어요.' : '');
       form.reset(); if(r[1]) loadBoard(1);
@@ -1116,11 +1114,8 @@ el('form').addEventListener('submit',function(e){
     var name=String(f.get('name')||'').trim().slice(0,20), mail=String(f.get('email')||'').trim().slice(0,80);
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){ el('gbNote').textContent='이메일 주소를 다시 확인해 주세요.'; return; }
     btn.disabled=true; btn.textContent='보내는 중…';
-    fetch('https://formsubmit.co/ajax/nellapark@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({
-      _subject:'[대니의 AI 공방] 매뉴얼 열람 키 신청 · '+name,
-      _template:'table', _replyto:mail,
-      '이름':name, '이메일':mail, '소속':String(f.get('org')||'').trim().slice(0,30)||'-', '보고 싶은 매뉴얼·사용처':String(f.get('msg')||'').trim().slice(0,200)||'-'
-    })}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(){
+    api({action:'keyreq', name:name, email:mail, org:String(f.get('org')||'').trim().slice(0,30), msg:String(f.get('msg')||'').trim().slice(0,200)}).then(function(j){
+      if(!j || !j.ok){ el('gbNote').textContent=(j && j.error) || '전송이 잠시 안 되고 있어요. nellapark@gmail.com 으로 메일을 보내 주셔도 돼요.'; return; }
       try{ localStorage.setItem('ag_key_last',String(Date.now())); }catch(err){}
       form.reset(); el('gbCount').textContent='0/200';
       el('gbNote').textContent='신청이 접수됐어요! 확인한 뒤 이메일로 열람 키를 보내 드릴게요.';
