@@ -28,14 +28,14 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gasoek+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#121423;--sub:#6c7084;--mute:#9a9eb0;--line:#ebecf3;--paper:#f6f6fb;--bg:#ffffff;
   --pri:#5b4cf0;--pri2:#8b5cf6;--lime:#d8fb5f;--pink:#ffd9ea;--sky:#dcebff;--mint:#d4f7e6;--sun:#fff1bf;--lav:#ebe6ff;
   --r:26px;--sh:0 1px 2px rgba(18,20,35,.04),0 12px 32px -12px rgba(18,20,35,.12);
   --navy:#121423;--blue:#5b4cf0;
-  --disp:'Gasoek One','Pretendard Variable',Pretendard,sans-serif;
+  --disp:'IBM Plex Sans KR','Pretendard Variable',Pretendard,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{overflow-x:hidden}
@@ -361,6 +361,54 @@ footer nav a:hover{background:var(--lime)}
   .btable .w{width:72px}.btable .d{width:84px}.btable .c{width:44px}.btable th,.btable td{padding:10px 6px}
   .hero .btns .btn{flex:1}
 }
+/* ===== calm overrides ===== */
+:root{--pri:#4f46e5;--soft:#eef0fd}
+.page{animation:none}
+.top{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.logo .ai{background:var(--pri);transform:none;box-shadow:none;border-radius:7px}
+.gnb a.cta:hover,.gnb a.cta.on{background:#2a2d3d}
+.btn.pri:hover{background:#2a2d3d;transform:none}
+.btn:hover .ar{transform:none}
+.phead h1,.hero h1,.about h2{font-weight:700;letter-spacing:-.045em}
+.phead h1{font-size:clamp(34px,5vw,48px)}
+.hero::before{display:none}
+.hero{padding:72px 0 56px}
+.hero h1{font-size:clamp(38px,5.4vw,62px);line-height:1.2}
+.hero h1 .hl::after{display:none}
+.hero h1 .gr{background:none;-webkit-text-fill-color:currentColor;color:var(--pri)}
+.open{box-shadow:none}
+.open i{animation:none;background:var(--pri);box-shadow:none;width:7px;height:7px}
+.open b{color:var(--ink)}
+.visits .vt i{background:var(--pri)}
+.keylink{border-style:solid;border-color:var(--line)}
+.art3 .bg{inset:12%;border-radius:50%;background:var(--paper);animation:none}
+.art3 .main{width:54%;left:23%;top:25%;animation:none;filter:none}
+.pill.lime,.pill.lav{background:var(--soft);color:var(--pri)}
+.stat img{display:none}
+.stat b{font-size:40px;font-weight:700;margin-top:0;letter-spacing:-.04em}
+.stat b small{font-weight:700}
+.t-lav,.t-lime,.t-pink,.t-sky,.t-sun,.t-mint{background:var(--paper)}
+.why .tile:hover img,.lec:hover .li img{transform:none}
+.lec:hover{transform:none;box-shadow:none;border-color:#d4d6e2}
+.lec:hover .li{background:var(--paper)}
+.lec .n{font-size:22px;font-weight:700;color:var(--mute)}
+.tag.lv{background:var(--soft);color:var(--pri);font-weight:700}
+.work:hover{transform:none;box-shadow:none;border-color:#d4d6e2}
+.work:hover .th img{transform:none}
+.c1,.c2,.c3,.c4,.c5{background:var(--paper)}
+.mtag:hover{background:var(--line)}
+.quote .qi{display:none}
+.quote p{font-weight:700;font-size:clamp(21px,2.8vw,28px)}
+.quote p em{background:none;color:var(--pri)}
+.portrait::before{display:none}
+.portrait figcaption{transform:none;right:16px;bottom:16px}
+.invite{background:var(--paper);font-weight:600}
+.steps .card::before{font-size:20px;font-weight:700;color:var(--mute);margin-bottom:36px}
+details.faq[open] summary::after{background:var(--soft);color:var(--pri)}
+footer nav a:hover{background:var(--line)}
+.sheet .eyebrow{background:var(--soft);color:var(--pri)}
+.sheet{animation:none}
+@media(max-width:620px){.hero{padding:36px 0 32px}.stat b{font-size:34px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -409,22 +457,11 @@ footer nav a:hover{background:var(--lime)}
       </div>
       <div class="art3" aria-hidden="true">
         <div class="bg"></div>
-        <svg class="orbit" viewBox="0 0 400 400"><circle cx="200" cy="200" r="188" fill="none" stroke="#8b5cf6" stroke-width="1.4" stroke-dasharray="2 10" stroke-linecap="round" opacity=".45"/><g fill="#5b4cf0"><circle cx="374" cy="250" r="4"/></g><circle cx="38" cy="140" r="4" fill="#e0559b"/><circle cx="300" cy="374" r="4" fill="#9ccf1f"/></svg>
         <img class="main" src="img/ic/lg-laptop.webp" alt="">
-        <img class="ham" src="img/ic/lg-hammer.webp" alt="">
-        <img class="tri" src="img/ic/lg-triangular-ruler.webp" alt="">
-        <img class="bulb" src="img/ic/lg-light-bulb.webp" alt="">
-        <img class="gear" src="img/ic/lg-gear.webp" alt="">
-        <img class="spk" src="img/ic/lg-sparkles.webp" alt="">
-        <img class="spk2" src="img/ic/sparkles.webp" alt="">
       </div>
     </div>
   </div>
 
-  <div class="marq" aria-hidden="true"><div class="rail">
-    <span>홈페이지</span><span>출석 앱</span><span>재정 장부</span><span>성경 강해</span><span>새가족 교재</span><span>행정 서식</span><span>찬양 음악 사이트</span>
-    <span>홈페이지</span><span>출석 앱</span><span>재정 장부</span><span>성경 강해</span><span>새가족 교재</span><span>행정 서식</span><span>찬양 음악 사이트</span>
-  </div></div>
 
   <section>
     <div class="wrap">
